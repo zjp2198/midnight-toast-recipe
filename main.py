@@ -15,6 +15,8 @@ Melt the butter in a pan over medium heat. Fry the bread in it, 2 minutes a side
 
 
 def main():
+    # Gate: /output/entry.txt must be UTF-8 text of 1 to 600 characters.
+    assert 1 <= len(RECIPE) <= 600, f"recipe is {len(RECIPE)} characters"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
